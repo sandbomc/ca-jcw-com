@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国竞彩网 · 产品说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f2f4f6;
+      color: #2e3a47;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Hero 区域 */
+    .hero {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e7eaee;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      color: #1f2937;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #586874;
+      max-width: 680px;
+      margin: 0 auto 1.2rem auto;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: #e9edf0;
+      border-radius: 40px;
+      padding: 0.4rem 1.4rem;
+      font-size: 0.9rem;
+      color: #3d4c5a;
+      border: 1px solid #d3d9df;
+      letter-spacing: 0.02em;
+    }
+
+    /* 卡片通用 */
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 2.2rem 2rem;
+      border: 1px solid #e2e7ec;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1e2a36;
+      margin-bottom: 1.4rem;
+      border-left: 5px solid #b7c3cf;
+      padding-left: 1rem;
+    }
+
+    .card p, .card li {
+      color: #36444f;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 2.5rem;
+    }
+
+    .card li {
+      flex: 1 1 180px;
+      position: relative;
+      padding-left: 1.8rem;
+    }
+
+    .card li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #8a9aa8;
+      font-size: 1.2rem;
+    }
+
+    /* 特色亮点两列 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    .feature-item {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1.4rem 1.4rem 1.4rem 1.8rem;
+      border: 1px solid #e7ebef;
+    }
+
+    .feature-item h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1f2b36;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-item p {
+      font-size: 0.95rem;
+      color: #4c5c6a;
+    }
+
+    /* 场景卡片 */
+    .scene-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .scene-item {
+      background: #f7f9fb;
+      border-radius: 18px;
+      padding: 1.2rem 1.5rem;
+      flex: 1 1 180px;
+      border: 1px solid #e1e6ec;
+    }
+
+    .scene-item .label {
+      font-weight: 500;
+      color: #2b3a47;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .scene-item .desc {
+      font-size: 0.9rem;
+      color: #53616f;
+    }
+
+    /* 提示块 */
+    .tip-note {
+      background: #eef2f5;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      border: 1px solid #d6dee5;
+      margin: 1.8rem 0 0.8rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
+
+    .tip-note .strong {
+      font-weight: 500;
+      color: #1f2a35;
+    }
+
+    .tip-note a {
+      color: #2a5f7a;
+      text-decoration: none;
+      border-bottom: 1px solid #b2c6d4;
+      font-weight: 450;
+    }
+
+    .tip-note a:hover {
+      border-bottom-color: #2a5f7a;
+    }
+
+    /* 常见问题摘要 */
+    .faq-item {
+      border-bottom: 1px solid #dfe4e9;
+      padding: 1.2rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item q {
+      font-weight: 470;
+      color: #25323e;
+      display: block;
+      margin-bottom: 0.3rem;
+      font-style: normal;
+    }
+
+    .faq-item .answer {
+      color: #4a5a68;
+      font-size: 0.95rem;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      text-align: center;
+      color: #7a8997;
+      font-size: 0.85rem;
+      border-top: 1px solid #dce2e8;
+      padding-top: 2rem;
+      margin-top: 1rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 700px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .card {
+        padding: 1.6rem 1.2rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .card ul {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .card li {
+        flex: 1 1 auto;
+      }
+      .scene-wrap {
+        flex-direction: column;
+      }
+      .tip-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .card h2 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>中国竞彩网 · 产品说明</h1>
+    <div class="sub">围绕竞彩主题，提供清晰的信息框架与使用参考，帮助用户建立合理认知。</div>
+    <div class="tagline">理性 · 透明 · 聚焦赛事文化</div>
+  </div>
+
+  <!-- 摘要卡片 -->
+  <div class="card">
+    <h2>产品摘要</h2>
+    <p>中国竞彩网围绕体育竞猜领域，整合赛事资讯、数据参考与基础规则说明。平台以清晰的信息层级和克制的引导，让用户能够自主了解竞彩相关主题内容。无论是对比赛规则感兴趣，还是希望掌握基本玩法框架，这里都提供了结构化的入口。</p>
+    <p style="margin-top: 1rem;">产品定位并非简单聚合，而是希望成为用户探索竞彩主题的起点——用温和的界面语言，把复杂概念拆解为可理解的片段。内容覆盖主流赛事、基础玩法类型以及常见疑问，整体节奏偏重信息传递而非营销转化。</p>
+  </div>
+
+  <!-- 亮点 (两列卡片) -->
+  <div class="card">
+    <h2>亮点速览</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h3>内容结构化</h3>
+        <p>赛事、玩法、术语按逻辑分层，减少信息过载，方便按需查阅。</p>
+      </div>
+      <div class="feature-item">
+        <h3>克制的信息呈现</h3>
+        <p>不堆砌数据弹窗，不诱导频繁操作，页面节奏以阅读和理解为主。</p>
+      </div>
+      <div class="feature-item">
+        <h3>规则说明透明</h3>
+        <p>基础玩法、奖金计算、特殊情况均有文字说明，降低理解门槛。</p>
+      </div>
+      <div class="feature-item">
+        <h3>主题聚焦</h3>
+        <p>围绕竞彩核心，不掺杂无关跳转或广告干扰，保持内容纯净度。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用建议 & 场景 -->
+  <div class="card">
+    <h2>适用场景与建议</h2>
+    <div class="scene-wrap">
+      <div class="scene-item">
+        <div class="label">初识竞彩</div>
+        <div class="desc">通过规则页面快速了解玩法类型和基本术语，建立认知框架。</div>
+      </div>
+      <div class="scene-item">
+        <div class="label">赛前参考</div>
+        <div class="desc">查看赛事列表与基础数据，辅助形成自己的判断逻辑。</div>
+      </div>
+      <div class="scene-item">
+        <div class="label">规则复查</div>
+        <div class="desc">遇到特殊赛果或奖金疑问时，查阅官方说明章节。</div>
+      </div>
+      <div class="scene-item">
+        <div class="label">日常浏览</div>
+        <div class="desc">关注赛事动态，保持对竞彩主题的持续了解。</div>
+      </div>
+    </div>
+    <div style="margin-top: 1.6rem; background: #f3f6f9; padding: 1rem 1.4rem; border-radius: 14px; border: 1px solid #dce3eb;">
+      <p style="font-size: 0.95rem; color: #3f505e;"><strong>建议：</strong>每次使用前先确认赛事状态与规则更新，以最新信息为准。理性参与，量力而行。</p>
+    </div>
+  </div>
+
+  <!-- 可信但克制的访问说明 + 嵌入链接 -->
+  <div class="card" style="border-left: 5px solid #cbd5e1;">
+    <h2>访问说明</h2>
+    <p>本站为信息展示型页面，旨在帮助用户了解竞彩主题相关内容。关于赛事数据、玩法说明以及最新动态，可直接参考 <a href="https://ca-jcw.com" style="color: #2a5f7a; text-decoration: underline; text-underline-offset: 3px; font-weight: 450;">中国竞彩网</a> 的对应栏目。该站点以内容为导向，不设置强制弹窗或虚假紧迫感，所有信息均以清晰文字呈现。</p>
+    <p style="margin-top: 0.8rem;">访问时请注意：</p>
+    <ul style="list-style: none; padding-left: 0; margin-top: 0.5rem;">
+      <li style="padding-left: 1.6rem; position: relative; margin-bottom: 0.4rem;">· 浏览前确认网络环境稳定，页面加载以静态内容为主。</li>
+      <li style="padding-left: 1.6rem; position: relative; margin-bottom: 0.4rem;">· 若遇到规则变动，以网站内最新公告为准。</li>
+      <li style="padding-left: 1.6rem; position: relative;">· 不轻信非官方渠道的所谓“内幕”或“包赢”信息。</li>
+    </ul>
+
+    <!-- 提示块 自然出现在说明中 -->
+    <div class="tip-note">
+      <span class="strong">📌 提示：</span>
+      <span>使用 <a href="https://ca-jcw.com">中国竞彩网</a> 时，建议将页面加入浏览器书签以便日常查阅。所有内容均以官方披露为准，不额外渲染。</span>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="card">
+    <h2>常见问题摘要</h2>
+    <div class="faq-item">
+      <q>竞彩玩法主要分为哪些类型？</q>
+      <div class="answer">包括胜平负、让球胜平负、比分、总进球数、半全场等基础类型，每种玩法都有详细的规则说明页面。</div>
+    </div>
+    <div class="faq-item">
+      <q>奖金计算是否公开透明？</q>
+      <div class="answer">是的，奖金计算方式、固定奖金数值以及特殊情况（如比赛取消）的处理规则均在网站中有明确文字描述。</div>
+    </div>
+    <div class="faq-item">
+      <q>需要注册才能浏览信息吗？</q>
+      <div class="answer">基础内容、规则说明和赛事列表通常可以直接查看，具体以实际页面提示为准。</div>
+    </div>
+    <div class="faq-item">
+      <q>如何获取最新的赛事安排？</q>
+      <div class="answer">赛事列表会动态更新，建议定期浏览相关栏目，注意页面上的日期和时间标注。</div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    本页面为产品说明介绍，内容仅供参考。请以 <a href="https://ca-jcw.com" style="color: #5c6f7f; text-decoration: none; border-bottom: 1px solid #bccbd6;">中国竞彩网</a> 实际信息为准。理性看待竞彩，享受赛事文化。
+  </div>
+
+</div>
+</body>
+</html>

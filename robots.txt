@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sandbomc.github.io/ca-jcw-com/sitemap.xml
